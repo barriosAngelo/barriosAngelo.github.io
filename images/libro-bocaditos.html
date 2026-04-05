@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bocaditos que Enamoran — El Libro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fffaf4;
+    --gold: #c9973a;
+    --gold-light: #e8c47a;
+    --brown: #5c3d2e;
+    --brown-dark: #3a2218;
+    --rose: #d4826a;
+    --rose-light: #f0c4b4;
+    --text: #2d1f16;
+    --text-light: #7a5c4a;
+    --border: #e8d5c0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--brown-dark) 0%, #7a4a2e 40%, #a06540 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(201,151,58,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,130,106,0.2) 0%, transparent 50%);
+  }
+
+  /* Decorative dots pattern */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-img-wrap { animation: fadeUp 0.9s 0.2s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold-light);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--warm-white);
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    color: rgba(255,250,244,0.75);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  .price-badge {
+    display: inline-flex;
+    flex-direction: column;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,151,58,0.5);
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+  }
+
+  .price-old {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: line-through;
+  }
+
+  .price-now {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, #e8b550 100%);
+    color: var(--brown-dark);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 44px;
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(201,151,58,0.45), 0 2px 0 rgba(255,255,255,0.15) inset;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 40px rgba(201,151,58,0.55), 0 2px 0 rgba(255,255,255,0.15) inset;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 14px;
+    margin-left: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: white; }
+
+  /* Book mockup */
+  .book-mockup {
+    perspective: 900px;
+    display: flex;
+    justify-content: center;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .book {
+    width: 260px;
+    height: 340px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-18deg) rotateX(4deg);
+    filter: drop-shadow(-20px 30px 40px rgba(0,0,0,0.55));
+  }
+
+  .book-front {
+    width: 260px;
+    height: 340px;
+    border-radius: 4px 14px 14px 4px;
+    background: linear-gradient(145deg, #f9e8c8 0%, #e8c88a 40%, #c9973a 100%);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 22px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .book-front::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 20px);
+  }
+
+  .book-spine {
+    width: 30px;
+    height: 340px;
+    background: linear-gradient(to bottom, #a07030, #7a5020, #a07030);
+    position: absolute;
+    left: -30px;
+    border-radius: 14px 0 0 14px;
+    transform-style: preserve-3d;
+    transform: rotateY(90deg) translateZ(-15px) translateX(-15px);
+  }
+
+  .book-title-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--brown-dark);
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .book-title-inner em {
+    font-style: italic;
+    color: var(--brown);
+  }
+
+  .book-author {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--brown);
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .book-deco {
+    width: 60px;
+    height: 2px;
+    background: var(--brown);
+    margin: 12px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .book-count {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brown);
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+  }
+
+  .book-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .strip {
+    background: var(--brown-dark);
+    color: var(--gold-light);
+    padding: 14px;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .strip span { display: flex; align-items: center; gap: 8px; }
+  .strip .dot { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 24px; }
+
+  .container { max-width: 1060px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--brown-dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .section-body {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  .divider {
+    width: 64px;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--rose));
+    border-radius: 99px;
+    margin: 20px 0;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .inside-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inside-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--gold), var(--rose));
+  }
+
+  .inside-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(92,61,46,0.12);
+  }
+
+  .card-icon { font-size: 2.6rem; margin-bottom: 16px; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .card-body {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── RECIPES PREVIEW ── */
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 50px;
+  }
+
+  .recipe-pill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .recipe-pill:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.04);
+  }
+
+  .recipe-pill:hover .rp-name { color: white; }
+  .recipe-pill:hover .rp-emoji { transform: scale(1.2) rotate(-8deg); }
+
+  .rp-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+    transition: transform 0.3s;
+  }
+
+  .rp-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    line-height: 1.3;
+    transition: color 0.25s;
+  }
+
+  /* ── AUTHOR ── */
+  .author {
+    background: linear-gradient(135deg, var(--brown-dark) 0%, #5c3020 100%);
+    color: var(--warm-white);
+  }
+
+  .author-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .author-photo {
+    width: 260px;
+    height: 320px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(201,151,58,0.3), rgba(212,130,106,0.2));
+    border: 2px solid rgba(201,151,58,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .author-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+  }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .author-handle {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .author-bio {
+    color: rgba(255,250,244,0.75);
+    line-height: 1.8;
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .author-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
+
+  .author .section-label { color: var(--gold-light); }
+  .author .section-title { color: var(--warm-white); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .testi-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 26px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .testi-card:hover { transform: translateY(-4px); }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+
+  .testi-text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--rose));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 700; font-size: 0.9rem; color: var(--brown-dark); }
+  .testi-loc { font-size: 0.78rem; color: var(--text-light); }
+
+  .quote-mark {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--border);
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  /* ── BONUS ── */
+  .bonus {
+    background: linear-gradient(145deg, #fff8f0, #fdf0e0);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bonus-list {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .bonus-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: white;
+    border-radius: 16px;
+    padding: 22px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .bonus-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #fdf0d0, #f5dda8);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bonus-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    margin-bottom: 6px;
+  }
+
+  .bonus-desc {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── BUY CTA ── */
+  .buy-section {
+    background: linear-gradient(160deg, var(--brown-dark) 0%, #7a4a2e 100%);
+    text-align: center;
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .buy-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,151,58,0.3) 0%, transparent 65%);
+  }
+
+  .buy-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+  .buy-section .section-label { color: var(--gold-light); text-align: center; }
+  .buy-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--warm-white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    font-weight: 900;
+  }
+
+  .buy-subtitle {
+    color: rgba(255,250,244,0.7);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .buy-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .buy-price-old {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: line-through;
+  }
+
+  .buy-price-now {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .buy-guarantee {
+    margin-top: 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ── FAQ ── */
+  .faq { background: var(--warm-white); }
+
+  .faq-list {
+    max-width: 720px;
+    margin: 40px auto 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+  }
+
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--brown-dark);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .faq-q .arrow {
+    font-size: 1.2rem;
+    color: var(--gold);
+    transition: transform 0.3s;
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+  }
+
+  .faq-a p {
+    padding-top: 14px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-item.open .arrow { transform: rotate(180deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px;
+    font-size: 0.82rem;
+  }
+
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-subtitle { margin: 0 auto 36px; }
+    .hero-img-wrap { order: -1; }
+    .inside-grid { grid-template-columns: 1fr; }
+    .recipes-grid { grid-template-columns: repeat(2, 1fr); }
+    .author-grid { grid-template-columns: 1fr; text-align: center; }
+    .author-photo { margin: 0 auto; }
+    .author-stats { justify-content: center; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .bonus-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">✨ Ya disponible en digital</span>
+      <h1>El libro de<br><em>bocaditos</em><br>que todos<br>piden la receta</h1>
+      <p class="hero-subtitle">Más de 50 recetas irresistibles para reuniones, cumpleaños, fiestas y antojos del día a día. Fáciles, deliciosas y con fotos en cada paso.</p>
+      <div class="price-badge">
+        <span class="price-old">Antes $29.900</span>
+        <span class="price-now">$14.900 CLP</span>
+        <span class="price-note">Precio de lanzamiento · Descarga inmediata</span>
+      </div>
+      <br>
+      <a href="#comprar" class="btn-cta">¡Quiero mi libro ahora! 🍫</a>
+      <a href="#recetas" class="btn-secondary">Ver recetas incluidas ↓</a>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="book-mockup">
+        <div class="book">
+          <div class="book-front">
+            <span class="book-emoji">🧁</span>
+            <div class="book-deco"></div>
+            <div class="book-title-inner">Bocaditos<br><em>que Enamoran</em></div>
+            <div class="book-deco"></div>
+            <div class="book-author">por Carla Morales</div>
+            <div class="book-count">+50 recetas irresistibles</div>
+          </div>
+          <div class="book-spine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span><span class="dot">★</span> +1.200 libros vendidos</span>
+  <span><span class="dot">✓</span> Descarga digital inmediata</span>
+  <span><span class="dot">♡</span> 100% recetas probadas</span>
+  <span><span class="dot">✦</span> Fotos paso a paso</span>
+</div>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside">
+  <div class="container">
+    <span class="section-label">¿Qué encontrarás?</span>
+    <h2 class="section-title">Todo lo que necesitas para<br><em>triunfar</em> en cada reunión</h2>
+    <div class="divider"></div>
+    <p class="section-body">Desde los clásicos que nunca fallan hasta los que sorprenden a todos. Diseñado para personas reales, con ingredientes que ya tienes en casa.</p>
+
+    <div class="inside-grid">
+      <div class="inside-card">
+        <div class="card-icon">📸</div>
+        <div class="card-title">Fotos paso a paso</div>
+        <div class="card-body">Cada receta tiene fotografías detalladas para que el resultado quede igual de bonito. Sin suposiciones.</div>
+      </div>
+      <div class="inside-card">
+        <div class="card-icon">⏱️</div>
+        <div class="card-title">Recetas rápidas</div>
+        <div class="card-body">La mayoría listas en menos de 40 minutos. Perfectas para cuando el tiempo apremia y quieres algo espectacular.</div>
+      </div>
+      <div class="inside-card">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Tips de presentación</div>
+        <div class="card-body">Consejos para que luzcan profesionales en la mesa. Aprende a armar bandejas irresistibles con poco esfuerzo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES PREVIEW -->
+<section id="recetas" style="background:var(--cream); padding:80px 24px;">
+  <div class="container">
+    <span class="section-label">Recetas incluidas</span>
+    <h2 class="section-title">Un vistazo a lo que<br><em>te espera</em> dentro</h2>
+    <div class="divider"></div>
+
+    <div class="recipes-grid">
+      <div class="recipe-pill"><span class="rp-emoji">🍫</span><span class="rp-name">Trufas de chocolate</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🧀</span><span class="rp-name">Bolitas de queso y jamón</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🥐</span><span class="rp-name">Croissants rellenos</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🍬</span><span class="rp-name">Gomitas caseras</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🥕</span><span class="rp-name">Cupcakes de zanahoria</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🧆</span><span class="rp-name">Mini falafel crujiente</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🍢</span><span class="rp-name">Brochetas caprese</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🧁</span><span class="rp-name">Muffins de nutella</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🥞</span><span class="rp-name">Pancakes mini dulces</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🍕</span><span class="rp-name">Pizza rolls crujientes</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">🍮</span><span class="rp-name">Flan express individual</span></div>
+      <div class="recipe-pill"><span class="rp-emoji">✨</span><span class="rp-name">+ 40 recetas más…</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="author">
+  <div class="container">
+    <div class="author-grid">
+      <div class="author-photo">👩‍🍳</div>
+      <div>
+        <span class="section-label">Quién hay detrás</span>
+        <h2 class="section-title">Hola, soy <em>Carla</em></h2>
+        <div class="divider" style="background:linear-gradient(to right,var(--gold-light),var(--rose-light));"></div>
+        <span class="author-handle">@carlabocaditos</span>
+        <p class="author-bio">
+          Llevo 8 años compartiendo recetas fáciles para el día a día. Empecé como hobby y terminé enamorando a miles de familias con mis bocaditos. Este libro es todo lo que aprendí, ordenado para que tú también puedas hacerlo sin estresarte.
+        </p>
+        <div class="author-stats">
+          <div class="stat"><span class="stat-num">8 años</span><span class="stat-label">en la cocina</span></div>
+          <div class="stat"><span class="stat-num">50K</span><span class="stat-label">seguidoras</span></div>
+          <div class="stat"><span class="stat-num">+1.200</span><span class="stat-label">libros vendidos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <span class="section-label">Lo que dicen ellas</span>
+    <h2 class="section-title">Más de 1.200 cocinas<br><em>felices</em> lo confirman</h2>
+    <div class="divider"></div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Lo compré el viernes y el sábado ya tenía la mesa llena de bocaditos. Todas mis amigas me pidieron la receta y yo simplemente les dije: "cómprate el libro" 😂</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Valentina R.</div>
+            <div class="testi-loc">Santiago, Chile</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Las fotos paso a paso son una maravilla. Nunca había cocinado tan confiada. Las trufas de chocolate quedaron idénticas a las de la foto. Muy recomendado.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩‍🦱</div>
+          <div>
+            <div class="testi-name">Daniela M.</div>
+            <div class="testi-loc">Valparaíso, Chile</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Trabajo en eventos y uso este libro cada semana. Recetas prácticas, tiempos reales y presentaciones que impresionan. Vale cada peso y más.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">🧑‍🍳</div>
+          <div>
+            <div class="testi-name">Francisca P.</div>
+            <div class="testi-loc">Concepción, Chile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus">
+  <div class="container">
+    <span class="section-label">Incluido sin costo extra</span>
+    <h2 class="section-title">Todo esto viene con<br><em>tu libro</em></h2>
+    <div class="divider"></div>
+
+    <div class="bonus-list">
+      <div class="bonus-item">
+        <div class="bonus-icon">🗓️</div>
+        <div>
+          <div class="bonus-title">Planificador de menú para eventos</div>
+          <div class="bonus-desc">Tabla editable para que organices qué llevar a cada ocasión sin repetirte.</div>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">🛒</div>
+        <div>
+          <div class="bonus-title">Lista de compras inteligente</div>
+          <div class="bonus-desc">Agrupada por categoría para que vayas al super una sola vez y no olvides nada.</div>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">📦</div>
+        <div>
+          <div class="bonus-title">Guía de almacenamiento y congelación</div>
+          <div class="bonus-desc">Aprende cuáles bocaditos puedes preparar con días de anticipación sin perder textura.</div>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <div class="bonus-icon">💬</div>
+        <div>
+          <div class="bonus-title">Acceso al grupo privado de WhatsApp</div>
+          <div class="bonus-desc">Comparte tus resultados, haz preguntas y conecta con otras cocineras del libro.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUY CTA -->
+<section class="buy-section" id="comprar">
+  <div class="buy-inner">
+    <span class="section-label">Es el momento</span>
+    <h2 class="buy-title">Lleva el libro a tu cocina<br>y sorprende a todos</h2>
+    <p class="buy-subtitle">Precio especial de lanzamiento. Una vez que se agote el cupo, vuelve al precio normal. No te quedes sin él.</p>
+
+    <div class="buy-price">
+      <span class="buy-price-old">$29.900</span>
+      <span class="buy-price-now">$14.900</span>
+    </div>
+    <br>
+    <a href="#" class="btn-cta" style="font-size:1.15rem; padding:20px 56px;">✨ Comprar ahora · PDF digital</a>
+    <p class="buy-guarantee">🔒 Pago 100% seguro · Acceso inmediato por email · Garantía 7 días</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <span class="section-label" style="text-align:center;display:block;">Preguntas frecuentes</span>
+    <h2 class="section-title" style="text-align:center;">¿Tienes dudas? <em>Aquí</em> las resolvemos</h2>
+    <div class="divider" style="margin:20px auto;"></div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">¿Cómo recibo el libro? <span class="arrow">▾</span></div>
+        <div class="faq-a"><p>Inmediatamente después de tu pago recibirás un correo con el enlace de descarga en formato PDF. Lo puedes abrir desde cualquier dispositivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Es apto para principiantes? <span class="arrow">▾</span></div>
+        <div class="faq-a"><p>¡Sí! Todas las recetas están explicadas de forma simple, con pasos claros y fotos de referencia. Si puedes seguir instrucciones, puedes hacer estos bocaditos.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Necesito ingredientes difíciles de encontrar? <span class="arrow">▾</span></div>
+        <div class="faq-a"><p>No. Todas las recetas usan ingredientes disponibles en cualquier supermercado. No necesitas importar nada ni tener equipos especiales.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Hay garantía de devolución? <span class="arrow">▾</span></div>
+        <div class="faq-a"><p>Sí. Tienes 7 días desde la compra para solicitar reembolso completo si no quedas satisfecha. Sin preguntas.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">¿Puedo imprimirlo? <span class="arrow">▾</span></div>
+        <div class="faq-a"><p>¡Por supuesto! El PDF está diseñado para verse perfecto tanto en pantalla como impreso. Muchas lectoras lo imprimen y lo dejan en su cocina.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Bocaditos que Enamoran · <a href="#">Términos y condiciones</a> · <a href="#">Política de privacidad</a></p>
+  <p style="margin-top:6px;">Hecho con 🧡 para cocinas felices</p>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.inside-card, .recipe-pill, .testi-card, .bonus-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
